@@ -1,0 +1,130 @@
+/* Βασικά styles */
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  background: #f8fafc;
+  color: #1f2933;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: center; /* όλα τα παιδιά στο κέντρο */
+  align-items: center;
+  position: relative; /* για absolute αν χρειαστεί */
+}
+
+#cart-btn {
+  position: absolute;
+  right: 2rem;
+}
+
+header h1 { font-size: 1.6rem; font-weight: 900;  }
+
+#cart-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+/* Main Grid */
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem;
+}
+
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Product Card */
+.product {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s;
+}
+
+.product:hover { transform: translateY(-4px); }
+
+.product h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.product p { margin: 0.3rem 0; font-weight: 500; }
+
+.product button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.product button:hover { background: #1d4fd8a6; }
+
+/* Off-canvas Sidebar */
+#cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 10;
+}
+
+#cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 350px;
+  height: 100%;
+  background: white;
+  padding: 1.5rem;
+  box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+  transition: right 0.3s ease;
+  z-index: 20;
+}
+
+#cart-sidebar.open { right: 0; }
+#cart-overlay.show { display: block; }
+
+#close-cart {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  float: right;
+}
+
+#checkout-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#checkout-btn:hover { background: #15803d; }
+
+/* Cart Items */
+#cart-items { list-style: none; padding: 0; }
+#cart-items li { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+/* Sidebar highlight animation */
+#cart-sidebar.highlight {
+  box-shadow: -4px 0 20px rgba(37, 99, 235, 0.5);
+}
